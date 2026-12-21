@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Adcall24 — Lightweight Vanilla JS Enhancements
+   Adcall24 — Minimalist Vanilla JS Enhancements (dev branch)
    Zero dependencies | Accessible | Progressive Enhancement
    ========================================================================== */
 
@@ -10,17 +10,20 @@
     'https://docs.google.com/forms/d/1mLbqOaxcltOstmWEyx9BbGNG58SMw3gjtx-ts55KtfM/viewform';
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* 1. Sticky Header Scroll Elevation & Back-to-Top Visibility */
+  /* 1. Scroll State: Sticky Header, Back-to-Top, and Top Progress Bar */
   const header = document.querySelector('.site-header');
   const backToTop = document.querySelector('.back-to-top');
+  const progressBar = document.querySelector('.scroll-progress');
 
   function updateScrollState() {
     const y = window.scrollY || window.pageYOffset;
-    if (header) {
-      header.classList.toggle('is-scrolled', y > 12);
-    }
-    if (backToTop) {
-      backToTop.classList.toggle('is-visible', y > 420);
+    if (header) header.classList.toggle('is-scrolled', y > 10);
+    if (backToTop) backToTop.classList.toggle('is-visible', y > 440);
+
+    if (progressBar) {
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, (y / docHeight) * 100) : 0;
+      progressBar.style.width = pct.toFixed(1) + '%';
     }
   }
 
@@ -49,9 +52,7 @@
     drawer.setAttribute('aria-hidden', 'false');
     menuToggle.setAttribute('aria-expanded', 'true');
     document.body.classList.add('nav-open');
-    if (drawerClose) {
-      drawerClose.focus();
-    }
+    if (drawerClose) drawerClose.focus();
   }
 
   function closeDrawer() {
@@ -104,7 +105,7 @@
             }
           });
         },
-        { threshold: 0.12, rootMargin: '0px 0px -32px 0px' }
+        { threshold: 0.1, rootMargin: '0px 0px -24px 0px' }
       );
 
       revealItems.forEach(function (el) {
@@ -126,14 +127,13 @@
       return;
     }
 
-    const duration = 900;
+    const duration = 850;
     const startTime = performance.now();
 
     function step(now) {
       const progress = Math.min((now - startTime) / duration, 1);
       const eased = 1 - Math.pow(1 - progress, 3);
-      const current = Math.round(eased * target);
-      el.textContent = current + suffix;
+      el.textContent = Math.round(eased * target) + suffix;
       if (progress < 1) {
         requestAnimationFrame(step);
       } else {
@@ -147,8 +147,8 @@
   if (counters.length > 0) {
     if (prefersReducedMotion || !('IntersectionObserver' in window)) {
       counters.forEach(function (el) {
-        const suffix = el.getAttribute('data-count-suffix') || '';
-        el.textContent = el.getAttribute('data-count-target') + suffix;
+        el.textContent =
+          el.getAttribute('data-count-target') + (el.getAttribute('data-count-suffix') || '');
       });
     } else {
       const counterObserver = new IntersectionObserver(
@@ -169,7 +169,22 @@
     }
   }
 
-  /* 5. Accessible Form Validation + Google Form Redirect (Option A) */
+  /* 5. Single-open FAQ Accordion Behavior */
+  document.querySelectorAll('.faq-list').forEach(function (list) {
+    const items = list.querySelectorAll('details.faq-item');
+    items.forEach(function (item) {
+      item.addEventListener('toggle', function () {
+        if (!item.open) return;
+        items.forEach(function (other) {
+          if (other !== item && other.open) {
+            other.open = false;
+          }
+        });
+      });
+    });
+  });
+
+  /* 6. Accessible Form Validation + Google Form Redirect */
   const forms = document.querySelectorAll('form[data-redirect-form]');
 
   function isValidEmail(value) {
@@ -196,10 +211,7 @@
         const value = field.value.trim();
         const err = form.querySelector('[data-error-for="' + field.id + '"]');
         let valid = value.length > 0;
-
-        if (valid && field.type === 'email') {
-          valid = isValidEmail(value);
-        }
+        if (valid && field.type === 'email') valid = isValidEmail(value);
 
         if (!valid) {
           field.classList.add('is-invalid');
@@ -216,10 +228,7 @@
         return;
       }
 
-      if (statusBox) {
-        statusBox.classList.add('is-visible');
-      }
-
+      if (statusBox) statusBox.classList.add('is-visible');
       window.open(GOOGLE_FORM_URL, '_blank', 'noopener,noreferrer');
     });
   });

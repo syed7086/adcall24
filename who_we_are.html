@@ -17,6 +17,7 @@
   <script src="js/main.js" defer></script>
 </head>
 <body>
+  <div class="scroll-progress" aria-hidden="true"></div>
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
   <header class="site-header">
@@ -24,8 +25,7 @@
       <a class="brand" href="index.html" aria-label="Adcall24 Home">
         <span class="brand-mark" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M3 17l6-6 4 4 8-8"/>
-            <path d="M14 7h7v7"/>
+            <path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/>
           </svg>
         </span>
         <span>Adcall24</span>
@@ -43,9 +43,7 @@
         <a class="btn btn-primary btn-sm header-cta" href="https://docs.google.com/forms/d/1mLbqOaxcltOstmWEyx9BbGNG58SMw3gjtx-ts55KtfM/viewform" target="_blank" rel="noopener noreferrer">Get Audit</a>
         <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-drawer">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-            <line x1="4" y1="7" x2="20" y2="7"/>
-            <line x1="4" y1="12" x2="20" y2="12"/>
-            <line x1="4" y1="17" x2="20" y2="17"/>
+            <line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/>
           </svg>
         </button>
       </div>
@@ -58,16 +56,14 @@
       <a class="brand" href="index.html">
         <span class="brand-mark" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M3 17l6-6 4 4 8-8"/>
-            <path d="M14 7h7v7"/>
+            <path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/>
           </svg>
         </span>
         <span>Adcall24</span>
       </a>
       <button class="drawer-close" type="button" aria-label="Close menu">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-          <line x1="6" y1="6" x2="18" y2="18"/>
-          <line x1="18" y1="6" x2="6" y2="18"/>
+          <line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/>
         </svg>
       </button>
     </div>
@@ -85,183 +81,145 @@
   </aside>
 
   <main id="main-content">
-    <!-- Hero Section -->
-    <section class="about-hero">
-      <div class="about-hero-bg" aria-hidden="true">
-        <img src="assets/images/about-architecture.png" alt="">
-      </div>
+    <!-- Hero -->
+    <section class="page-hero section-first">
       <div class="container">
-        <div class="about-hero-inner">
-          <span class="badge badge-primary">The Architectural Authority</span>
+        <div class="page-hero-inner" style="max-width: 860px;">
+          <span class="eyebrow">The Architectural Authority</span>
           <h1 class="display-xl">We’re AdCall24, a growth-focused team built for <span class="text-accent">speed</span>, strategy, and real results.</h1>
-          <p>We transform complex digital landscapes into structured growth engines for ambitious brands.</p>
-          <a class="btn btn-accent btn-lg" href="https://docs.google.com/forms/d/1mLbqOaxcltOstmWEyx9BbGNG58SMw3gjtx-ts55KtfM/viewform" target="_blank" rel="noopener noreferrer">
-            Get Free Audit
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <line x1="5" y1="12" x2="19" y2="12"/>
-              <polyline points="12 5 19 12 12 19"/>
-            </svg>
-          </a>
+          <p class="lead" style="margin-bottom: 28px;">We transform complex digital landscapes into structured growth engines for ambitious brands.</p>
+          <a class="btn btn-primary btn-lg" href="https://docs.google.com/forms/d/1mLbqOaxcltOstmWEyx9BbGNG58SMw3gjtx-ts55KtfM/viewform" target="_blank" rel="noopener noreferrer">Get Free Audit</a>
         </div>
+
+        <figure class="about-hero-media">
+          <img src="assets/images/about-architecture.png" alt="Minimalist modern office architecture" width="1100" height="380">
+        </figure>
       </div>
     </section>
 
-    <!-- Experience & Strategy Section -->
+    <!-- Experience & Strategy -->
     <section class="section section-alt">
-      <div class="container about-split">
+      <div class="container split-2">
         <div class="reveal">
-          <h2 class="heading-lg" style="margin-bottom: 18px;">Experience Crafted Through Precision</h2>
+          <span class="eyebrow">01 — Experience</span>
+          <h2 class="heading-lg" style="margin-bottom: 16px;">Experience Crafted Through Precision</h2>
           <p class="lead">With over 8+ years of expertise in the digital trenches, we don't just follow trends—we build the structures that define them. We cut through the noise with smart marketing that respects your bottom line.</p>
-          <div class="kpi-grid">
-            <div class="kpi-card kpi-card-primary">
+          <div class="kpi-pair">
+            <div class="kpi-box">
               <div class="kpi-value" data-count-target="8" data-count-suffix="+">8+</div>
               <p class="kpi-label">Years of Strategy</p>
             </div>
-            <div class="kpi-card kpi-card-accent">
+            <div class="kpi-box">
               <div class="kpi-value" data-count-target="150" data-count-suffix="%">150%</div>
               <p class="kpi-label">Avg. ROI Lift</p>
             </div>
           </div>
         </div>
 
-        <div class="stack-cards">
-          <article class="card card-hover pillar-card reveal reveal-delay-1">
-            <span class="icon-chip icon-chip-lg icon-primary" aria-hidden="true">
+        <ul class="hairline-list reveal reveal-delay-1">
+          <li class="hairline-item">
+            <span class="icon-plain" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <line x1="18" y1="20" x2="18" y2="10"/>
-                <line x1="12" y1="20" x2="12" y2="4"/>
-                <line x1="6" y1="20" x2="6" y2="14"/>
+                <line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/>
               </svg>
             </span>
             <div>
               <h3>Data-driven Foundations</h3>
               <p>Every campaign we launch is rooted in deep analytical insights, ensuring your budget is an investment, not a gamble.</p>
             </div>
-          </article>
-
-          <article class="card card-hover pillar-card reveal reveal-delay-2">
-            <span class="icon-chip icon-chip-lg icon-accent" aria-hidden="true">
+          </li>
+          <li class="hairline-item">
+            <span class="icon-plain icon-plain-positive" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/>
-                <polyline points="16 7 22 7 22 13"/>
+                <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/>
               </svg>
             </span>
             <div>
               <h3>Measurable Growth</h3>
               <p>We prioritize metrics that actually matter to your business: customer acquisition costs and lifetime value.</p>
             </div>
-          </article>
-        </div>
+          </li>
+        </ul>
       </div>
     </section>
 
-    <!-- Core Expertise Bento Grid -->
-    <section class="section section-surface">
+    <!-- Core Expertise -->
+    <section class="section">
       <div class="container">
-        <div class="section-header reveal">
+        <div class="section-head reveal">
+          <span class="eyebrow">02 — Capabilities</span>
           <h2 class="heading-lg">Our Core Expertise</h2>
           <p>Building and scaling marketing channels that dominate markets.</p>
         </div>
 
-        <div class="bento-grid">
-          <article class="bento-tile bento-tile-soft bento-span-2 reveal">
-            <div>
-              <h3 class="heading-md" style="margin-bottom: 12px;">Customer Acquisition</h3>
-              <p>We design multi-channel funnels that capture intent and convert high-value users at scale.</p>
-            </div>
-            <div>
-              <a class="btn-link" href="services.html">
-                Explore Methodology
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <line x1="5" y1="12" x2="19" y2="12"/>
-                  <polyline points="12 5 19 12 12 19"/>
-                </svg>
-              </a>
-            </div>
-            <svg class="bento-watermark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
-              <circle cx="12" cy="12" r="3"/>
-              <circle cx="19" cy="5" r="2"/>
-              <circle cx="5" cy="19" r="2"/>
-              <circle cx="19" cy="19" r="2"/>
-              <circle cx="5" cy="5" r="2"/>
-              <line x1="9.9" y1="9.9" x2="6.4" y2="6.4"/>
-              <line x1="14.1" y1="9.9" x2="17.6" y2="6.4"/>
-              <line x1="9.9" y1="14.1" x2="6.4" y2="17.6"/>
-              <line x1="14.1" y1="14.1" x2="17.6" y2="17.6"/>
-            </svg>
-          </article>
-
-          <article class="bento-tile bento-tile-blue reveal reveal-delay-1">
-            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M9 9l5 12 1.8-5.2L21 14 9 9z"/>
-              <path d="M7.2 2.2L8 5.1"/>
-              <path d="M5.1 8L2.2 7.2"/>
-              <path d="M14 4.1L12 6"/>
-              <path d="M6 12l-1.9 2"/>
-            </svg>
-            <div>
-              <h3 class="heading-md" style="margin-bottom: 10px;">Lead Generation</h3>
-              <p>High-intent lead capture systems engineered for B2B and service-based excellence.</p>
-            </div>
-          </article>
-
-          <article class="bento-tile bento-tile-white reveal reveal-delay-1">
-            <span class="icon-chip icon-chip-lg icon-primary" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
-                <circle cx="12" cy="12" r="3"/>
+        <div class="grid grid-2">
+          <article class="card reveal">
+            <h3 class="heading-md" style="margin-bottom: 10px;">Customer Acquisition</h3>
+            <p class="muted" style="margin-bottom: 18px;">We design multi-channel funnels that capture intent and convert high-value users at scale.</p>
+            <a class="btn-link" href="services.html">
+              Explore Methodology
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
               </svg>
-            </span>
-            <div>
-              <h3 class="heading-md" style="margin-bottom: 10px;">Brand Visibility</h3>
-              <p>Strategic positioning that ensures your brand is seen by the right eyes at the right time.</p>
-            </div>
+            </a>
           </article>
 
-          <article class="bento-tile bento-tile-green bento-span-2 reveal reveal-delay-2">
-            <div>
-              <h3 class="heading-md" style="margin-bottom: 12px;">Scalability First</h3>
-              <p>Our frameworks are built to handle rapid expansion without sacrificing campaign efficiency or data integrity.</p>
-            </div>
-            <svg class="bento-watermark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true" style="opacity: 0.22; right: 16px; bottom: 16px; width: 108px; height: 108px;">
-              <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/>
-              <path d="M12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/>
-            </svg>
+          <article class="card reveal reveal-delay-1">
+            <h3 class="heading-md" style="margin-bottom: 10px;">Lead Generation</h3>
+            <p class="muted">High-intent lead capture systems engineered for B2B and service-based excellence.</p>
+          </article>
+
+          <article class="card reveal reveal-delay-2">
+            <h3 class="heading-md" style="margin-bottom: 10px;">Brand Visibility</h3>
+            <p class="muted">Strategic positioning that ensures your brand is seen by the right eyes at the right time.</p>
+          </article>
+
+          <article class="card reveal reveal-delay-3">
+            <h3 class="heading-md" style="margin-bottom: 10px;">Scalability First</h3>
+            <p class="muted">Our frameworks are built to handle rapid expansion without sacrificing campaign efficiency or data integrity.</p>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- Culture / People Section -->
-    <section class="section section-alt">
-      <div class="container about-split">
-        <div class="culture-media reveal">
-          <img src="assets/images/about-team.png" alt="Adcall24 team collaborating around analytics screens" width="600" height="450">
-          <div class="culture-quote">
-            <p>"A group of thinkers, builders, and doers."</p>
-          </div>
+    <!-- EDIT: Marketplaces & Tools Strip — Add or remove platforms/tools you use -->
+    <section class="section-sm section-alt">
+      <div class="container reveal">
+        <span class="eyebrow">03 — Platforms &amp; Tools</span>
+        <div class="logo-strip">
+          <span class="logo-pill">Amazon Ads</span>
+          <span class="logo-pill">Flipkart Ads</span>
+          <span class="logo-pill">Walmart Connect</span>
+          <span class="logo-pill">eBay Promoted Listings</span>
+          <span class="logo-pill">[Add Tool / Partner]</span>
+          <span class="logo-pill">[Add Tool / Partner]</span>
         </div>
+      </div>
+    </section>
+
+    <!-- Culture & People -->
+    <section class="section">
+      <div class="container split-2" style="align-items: center;">
+        <figure class="culture-figure reveal">
+          <img src="assets/images/about-team.png" alt="Adcall24 team collaborating around analytics screens" width="600" height="450">
+          <figcaption>"A group of thinkers, builders, and doers."</figcaption>
+        </figure>
 
         <div class="reveal reveal-delay-1">
-          <h2 class="heading-lg" style="margin-bottom: 18px;">What truly sets us apart is our people.</h2>
-          <p class="lead" style="margin-bottom: 26px;">Adcall24 isn't just an agency; it's a collective of specialists who thrive on solving hard problems. We value agility over hierarchy and results over reports. Our team is hand-picked for their ability to navigate uncertainty with calculated confidence.</p>
+          <span class="eyebrow">04 — Culture</span>
+          <h2 class="heading-lg" style="margin-bottom: 16px;">What truly sets us apart is our people.</h2>
+          <p class="lead" style="margin-bottom: 24px;">Adcall24 isn't just an agency; it's a collective of specialists who thrive on solving hard problems. We value agility over hierarchy and results over reports. Our team is hand-picked for their ability to navigate uncertainty with calculated confidence.</p>
           <ul class="check-list">
             <li>
-              <span class="check-dot" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-              </span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
               <span>Radical Transparency</span>
             </li>
             <li>
-              <span class="check-dot" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-              </span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
               <span>Iterative Problem Solving</span>
             </li>
             <li>
-              <span class="check-dot" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-              </span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
               <span>Extreme Accountability</span>
             </li>
           </ul>
@@ -269,25 +227,91 @@
       </div>
     </section>
 
-    <!-- Startup Mindset Section -->
-    <section class="section section-surface">
-      <div class="container" style="text-align: center;">
-        <div class="reveal">
-          <span class="badge badge-surface" style="margin-bottom: 20px;">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
-            </svg>
-            STARTUP MINDSET
-          </span>
-          <h2 class="display-lg" style="max-width: 780px; margin-inline: auto; margin-bottom: 20px;">We move fast, experiment, and evolve.</h2>
-          <p class="lead" style="max-width: 720px; margin-inline: auto;">In a digital world that changes overnight, being "established" isn't enough. We maintain a startup pulse—relentlessly testing new hypotheses and evolving our strategies in real-time to keep your brand ahead of the curve.</p>
+    <!-- EDIT: Leadership / Team Cards — Replace initials with <img> photos and update bios -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">05 — Leadership</span>
+          <h2 class="heading-lg">Meet the Team</h2>
+          <p>[Replace these placeholder profiles with your real team names, roles, and optional headshots.]</p>
         </div>
 
-        <div class="process-grid">
-          <div class="process-step reveal"><p>Ideate</p></div>
-          <div class="process-step reveal reveal-delay-1"><p>Prototype</p></div>
-          <div class="process-step reveal reveal-delay-2"><p>Deploy</p></div>
-          <div class="process-step reveal reveal-delay-3"><p>Optimize</p></div>
+        <div class="grid grid-3">
+          <!-- EDIT: Team Member 1 -->
+          <article class="card team-card reveal">
+            <div class="team-avatar" aria-hidden="true">YN</div>
+            <div>
+              <h3 class="heading-sm">[Founder Name]</h3>
+              <p class="team-role">[Founder &amp; Growth Lead]</p>
+            </div>
+            <p class="team-bio">[Add a short 1–2 line bio highlighting marketplace experience and focus area.]</p>
+          </article>
+
+          <!-- EDIT: Team Member 2 -->
+          <article class="card team-card reveal reveal-delay-1">
+            <div class="team-avatar" aria-hidden="true">YN</div>
+            <div>
+              <h3 class="heading-sm">[Team Member Name]</h3>
+              <p class="team-role">[Head of PPC Strategy]</p>
+            </div>
+            <p class="team-bio">[Add a short 1–2 line bio covering campaign management, bidding, and analytics.]</p>
+          </article>
+
+          <!-- EDIT: Team Member 3 -->
+          <article class="card team-card reveal reveal-delay-2">
+            <div class="team-avatar" aria-hidden="true">YN</div>
+            <div>
+              <h3 class="heading-sm">[Team Member Name]</h3>
+              <p class="team-role">[Account &amp; Client Success]</p>
+            </div>
+            <p class="team-bio">[Add a short 1–2 line bio describing seller onboarding and reporting.]</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDIT: Company Journey / Timeline — Replace years and milestones -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">06 — Journey</span>
+          <h2 class="heading-lg">Our Story</h2>
+        </div>
+
+        <ol class="timeline reveal">
+          <li class="timeline-item">
+            <p class="timeline-year">[Year]</p>
+            <h3>[How Adcall24 Started]</h3>
+            <p>[Add a concise note about why the team launched and the first sellers you helped.]</p>
+          </li>
+          <li class="timeline-item">
+            <p class="timeline-year">[Year]</p>
+            <h3>[Expansion Across Marketplaces]</h3>
+            <p>[Share when you expanded from one platform into Amazon, Flipkart, Walmart, and eBay.]</p>
+          </li>
+          <li class="timeline-item">
+            <p class="timeline-year">2026</p>
+            <h3>[Scaling Global Seller Growth]</h3>
+            <p>[Highlight your current focus, client mix, or next milestone.]</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Startup Mindset -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-head reveal" style="max-width: 740px;">
+          <span class="eyebrow">07 — STARTUP MINDSET</span>
+          <h2 class="display-lg" style="margin-bottom: 14px;">We move fast, experiment, and evolve.</h2>
+          <p class="lead">In a digital world that changes overnight, being "established" isn't enough. We maintain a startup pulse—relentlessly testing new hypotheses and evolving our strategies in real-time to keep your brand ahead of the curve.</p>
+        </div>
+
+        <div class="mindset-grid">
+          <div class="mindset-cell reveal"><p>Ideate</p></div>
+          <div class="mindset-cell reveal reveal-delay-1"><p>Prototype</p></div>
+          <div class="mindset-cell reveal reveal-delay-2"><p>Deploy</p></div>
+          <div class="mindset-cell reveal reveal-delay-3"><p>Optimize</p></div>
         </div>
       </div>
     </section>
@@ -295,11 +319,13 @@
     <!-- Final Statement -->
     <section class="section">
       <div class="container">
-        <div class="cta-banner reveal">
-          <h2 class="display-lg" style="max-width: 900px; margin-bottom: 34px;">We’re building momentum, creating impact, and growing alongside the brands we work with.</h2>
-          <div class="cta-banner-actions">
-            <a class="btn btn-accent btn-lg" href="https://docs.google.com/forms/d/1mLbqOaxcltOstmWEyx9BbGNG58SMw3gjtx-ts55KtfM/viewform" target="_blank" rel="noopener noreferrer">Join the Momentum</a>
-            <a class="btn btn-glass btn-lg" href="services.html">View Our Services</a>
+        <div class="cta-box reveal">
+          <div>
+            <h2 class="heading-lg">We’re building momentum, creating impact, and growing alongside the brands we work with.</h2>
+          </div>
+          <div class="cta-actions">
+            <a class="btn btn-primary btn-lg" href="https://docs.google.com/forms/d/1mLbqOaxcltOstmWEyx9BbGNG58SMw3gjtx-ts55KtfM/viewform" target="_blank" rel="noopener noreferrer">Join the Momentum</a>
+            <a class="btn btn-outline btn-lg" href="services.html">View Our Services</a>
           </div>
         </div>
       </div>
@@ -307,26 +333,61 @@
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <a class="footer-brand" href="index.html">
-        <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M3 17l6-6 4 4 8-8"/>
-            <path d="M14 7h7v7"/>
-          </svg>
-        </span>
-        <span>Adcall24</span>
-      </a>
-      <p class="footer-copy">Adcall24 © 2026 | Marketplace PPC &amp; Growth Experts</p>
-      <div class="footer-links">
-        <a href="contact_us.html">Contact</a>
-        <a href="#">Privacy Policy</a>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="index.html">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/>
+              </svg>
+            </span>
+            <span>Adcall24</span>
+          </a>
+          <p class="footer-tagline">Marketplace PPC &amp; growth experts helping sellers scale profitably across global platforms.</p>
+        </div>
+        <div class="footer-col">
+          <h3>Pages</h3>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="who_we_are.html" aria-current="page">Who we are</a></li>
+            <li><a href="contact_us.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Services</h3>
+          <ul>
+            <li><a href="services.html">Amazon PPC</a></li>
+            <li><a href="services.html">Flipkart Ads</a></li>
+            <li><a href="services.html">Walmart Ads</a></li>
+            <li><a href="services.html">eBay Strategy</a></li>
+          </ul>
+        </div>
+        <!-- EDIT: Replace contact & social URLs below -->
+        <div class="footer-col">
+          <h3>Connect</h3>
+          <ul>
+            <li><a href="mailto:hello@adcall24.com">hello@adcall24.com</a></li>
+            <li><a href="tel:+919625731242">+919625731242</a></li>
+            <li><a href="#" target="_blank" rel="noopener noreferrer">[LinkedIn]</a></li>
+            <li><a href="#" target="_blank" rel="noopener noreferrer">[Instagram / X]</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>Adcall24 © 2026 | Marketplace PPC &amp; Growth Experts</p>
+        <div class="footer-bottom-links">
+          <a href="contact_us.html">Contact</a>
+          <a href="#">Privacy Policy</a>
+        </div>
       </div>
     </div>
   </footer>
 
   <button class="back-to-top" type="button" aria-label="Back to top">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <polyline points="18 15 12 9 6 15"/>
     </svg>
   </button>
