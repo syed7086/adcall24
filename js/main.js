@@ -1,6 +1,5 @@
 /* ==========================================================================
-   Adcall24 — Lightweight Vanilla JS Enhancements
-   Zero dependencies | Accessible | Progressive Enhancement
+   Adcall24 — Minimal Interactive JS (Zero Dependencies)
    ========================================================================== */
 
 (function () {
@@ -8,35 +7,18 @@
 
   const GOOGLE_FORM_URL =
     'https://docs.google.com/forms/d/1mLbqOaxcltOstmWEyx9BbGNG58SMw3gjtx-ts55KtfM/viewform';
-  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* 1. Sticky Header Scroll Elevation & Back-to-Top Visibility */
+  /* 1. Header Border on Scroll */
   const header = document.querySelector('.site-header');
-  const backToTop = document.querySelector('.back-to-top');
-
-  function updateScrollState() {
-    const y = window.scrollY || window.pageYOffset;
-    if (header) {
-      header.classList.toggle('is-scrolled', y > 12);
-    }
-    if (backToTop) {
-      backToTop.classList.toggle('is-visible', y > 420);
-    }
+  if (header) {
+    const onScroll = function () {
+      header.classList.toggle('is-scrolled', window.scrollY > 8);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
   }
 
-  window.addEventListener('scroll', updateScrollState, { passive: true });
-  updateScrollState();
-
-  if (backToTop) {
-    backToTop.addEventListener('click', function () {
-      window.scrollTo({
-        top: 0,
-        behavior: prefersReducedMotion ? 'auto' : 'smooth',
-      });
-    });
-  }
-
-  /* 2. Accessible Mobile Drawer Navigation */
+  /* 2. Accessible Mobile Drawer */
   const menuToggle = document.querySelector('.menu-toggle');
   const drawer = document.querySelector('.mobile-drawer');
   const drawerClose = document.querySelector('.drawer-close');
@@ -49,134 +31,137 @@
     drawer.setAttribute('aria-hidden', 'false');
     menuToggle.setAttribute('aria-expanded', 'true');
     document.body.classList.add('nav-open');
-    if (drawerClose) {
-      drawerClose.focus();
-    }
+    if (drawerClose) drawerClose.focus();
   }
 
-  function closeDrawer() {
+  function closeDrawer(restoreFocus) {
     if (!drawer || !backdrop || !menuToggle) return;
     drawer.classList.remove('is-open');
     backdrop.classList.remove('is-open');
     drawer.setAttribute('aria-hidden', 'true');
     menuToggle.setAttribute('aria-expanded', 'false');
     document.body.classList.remove('nav-open');
-    menuToggle.focus();
+    if (restoreFocus !== false) menuToggle.focus();
   }
 
   if (menuToggle && drawer && backdrop) {
     menuToggle.addEventListener('click', openDrawer);
-    if (drawerClose) drawerClose.addEventListener('click', closeDrawer);
-    backdrop.addEventListener('click', closeDrawer);
-
-    drawer.querySelectorAll('a').forEach(function (link) {
-      link.addEventListener('click', function () {
-        drawer.classList.remove('is-open');
-        backdrop.classList.remove('is-open');
-        drawer.setAttribute('aria-hidden', 'true');
-        menuToggle.setAttribute('aria-expanded', 'false');
-        document.body.classList.remove('nav-open');
-      });
+    if (drawerClose) drawerClose.addEventListener('click', function () { closeDrawer(true); });
+    backdrop.addEventListener('click', function () { closeDrawer(true); });
+    drawer.querySelectorAll('a').forEach(function (a) {
+      a.addEventListener('click', function () { closeDrawer(false); });
     });
-
-    document.addEventListener('keydown', function (event) {
-      if (event.key === 'Escape' && drawer.classList.contains('is-open')) {
-        closeDrawer();
-      }
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && drawer.classList.contains('is-open')) closeDrawer(true);
     });
   }
 
-  /* 3. Scroll Reveal Animations */
-  const revealItems = document.querySelectorAll('.reveal');
+  /* 3. Simple Hero Before / After Toggle */
+  const snapshot = document.querySelector('[data-snapshot]');
+  if (snapshot) {
+    const views = {
+      before: {
+        cost: '41%',
+        costClass: 'is-bad',
+        returnVal: '2.4x',
+        returnClass: '',
+        items: [
+          { title: '"cheap earbuds under 10"', sub: 'Wrong buyers clicking your ad', chip: 'Wasted spend', cls: 'status-bad' },
+          { title: '"earbuds case only"', sub: 'People not looking for your product', chip: '0 orders', cls: 'status-bad' },
+          { title: '"wireless earbuds"', sub: 'Too broad, high cost per click', chip: 'Too expensive', cls: 'status-bad' },
+        ],
+      },
+      after: {
+        cost: '19%',
+        costClass: 'is-good',
+        returnVal: '5.2x',
+        returnClass: 'is-good',
+        items: [
+          { title: '"cheap earbuds under 10"', sub: 'Blocked from showing your ads', chip: 'Stopped', cls: 'status-good' },
+          { title: '"anc bluetooth earbuds"', sub: 'Shown to ready-to-buy shoppers', chip: 'Selling well', cls: 'status-good' },
+          { title: '"noise cancelling earbuds"', sub: 'Focused budget on your best product', chip: 'Profitable', cls: 'status-good' },
+        ],
+      },
+    };
 
-  if (revealItems.length > 0) {
-    if (prefersReducedMotion || !('IntersectionObserver' in window)) {
-      revealItems.forEach(function (el) {
-        el.classList.add('is-visible');
+    const btns = snapshot.querySelectorAll('[data-snap-mode]');
+    const costEl = snapshot.querySelector('[data-snap-cost]');
+    const retEl = snapshot.querySelector('[data-snap-return]');
+    const listEl = snapshot.querySelector('[data-snap-list]');
+
+    function render(mode) {
+      const data = views[mode];
+      if (!data) return;
+      btns.forEach(function (b) {
+        b.setAttribute('aria-pressed', b.getAttribute('data-snap-mode') === mode ? 'true' : 'false');
       });
-    } else {
-      const revealObserver = new IntersectionObserver(
-        function (entries, observer) {
-          entries.forEach(function (entry) {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('is-visible');
-              observer.unobserve(entry.target);
-            }
-          });
-        },
-        { threshold: 0.12, rootMargin: '0px 0px -32px 0px' }
-      );
-
-      revealItems.forEach(function (el) {
-        revealObserver.observe(el);
-      });
-    }
-  }
-
-  /* 4. Animated KPI Counters (e.g., 8+, 150%) */
-  const counters = document.querySelectorAll('[data-count-target]');
-
-  function animateCounter(el) {
-    const target = Number(el.getAttribute('data-count-target'));
-    const suffix = el.getAttribute('data-count-suffix') || '';
-    if (!Number.isFinite(target)) return;
-
-    if (prefersReducedMotion) {
-      el.textContent = target + suffix;
-      return;
-    }
-
-    const duration = 900;
-    const startTime = performance.now();
-
-    function step(now) {
-      const progress = Math.min((now - startTime) / duration, 1);
-      const eased = 1 - Math.pow(1 - progress, 3);
-      const current = Math.round(eased * target);
-      el.textContent = current + suffix;
-      if (progress < 1) {
-        requestAnimationFrame(step);
-      } else {
-        el.textContent = target + suffix;
+      if (costEl) {
+        costEl.textContent = data.cost;
+        costEl.className = 'snap-stat-val ' + data.costClass;
+      }
+      if (retEl) {
+        retEl.textContent = data.returnVal;
+        retEl.className = 'snap-stat-val ' + data.returnClass;
+      }
+      if (listEl) {
+        listEl.innerHTML = data.items
+          .map(function (it) {
+            return (
+              '<div class="snapshot-item">' +
+              '<div><strong>' + it.title + '</strong><small>' + it.sub + '</small></div>' +
+              '<span class="status-chip ' + it.cls + '">' + it.chip + '</span>' +
+              '</div>'
+            );
+          })
+          .join('');
       }
     }
 
-    requestAnimationFrame(step);
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        render(b.getAttribute('data-snap-mode'));
+      });
+    });
+
+    render('after');
   }
 
-  if (counters.length > 0) {
-    if (prefersReducedMotion || !('IntersectionObserver' in window)) {
-      counters.forEach(function (el) {
-        const suffix = el.getAttribute('data-count-suffix') || '';
-        el.textContent = el.getAttribute('data-count-target') + suffix;
-      });
-    } else {
-      const counterObserver = new IntersectionObserver(
-        function (entries, observer) {
-          entries.forEach(function (entry) {
-            if (entry.isIntersecting) {
-              animateCounter(entry.target);
-              observer.unobserve(entry.target);
-            }
-          });
-        },
-        { threshold: 0.4 }
-      );
+  /* 4. Accessible Marketplace Tabs */
+  document.querySelectorAll('[data-tabs]').forEach(function (root) {
+    const tabs = Array.prototype.slice.call(root.querySelectorAll('[role="tab"]'));
+    const panels = Array.prototype.slice.call(root.querySelectorAll('[role="tabpanel"]'));
 
-      counters.forEach(function (el) {
-        counterObserver.observe(el);
+    function select(next, focus) {
+      const id = next.getAttribute('aria-controls');
+      tabs.forEach(function (t) {
+        const active = t === next;
+        t.setAttribute('aria-selected', active ? 'true' : 'false');
+        t.tabIndex = active ? 0 : -1;
       });
+      panels.forEach(function (p) {
+        p.hidden = p.id !== id;
+      });
+      if (focus) next.focus();
     }
-  }
 
-  /* 5. Accessible Form Validation + Google Form Redirect (Option A) */
-  const forms = document.querySelectorAll('form[data-redirect-form]');
+    tabs.forEach(function (tab, i) {
+      tab.addEventListener('click', function () { select(tab, false); });
+      tab.addEventListener('keydown', function (e) {
+        let next = null;
+        if (e.key === 'ArrowRight') next = (i + 1) % tabs.length;
+        else if (e.key === 'ArrowLeft') next = (i - 1 + tabs.length) % tabs.length;
+        else if (e.key === 'Home') next = 0;
+        else if (e.key === 'End') next = tabs.length - 1;
+        if (next !== null) {
+          e.preventDefault();
+          select(tabs[next], true);
+        }
+      });
+    });
+  });
 
-  function isValidEmail(value) {
-    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
-  }
-
-  forms.forEach(function (form) {
+  /* 5. Friendly Form Validation + Google Form Redirect */
+  document.querySelectorAll('form[data-redirect-form]').forEach(function (form) {
     const fields = form.querySelectorAll('[required]');
     const statusBox = form.querySelector('.form-status');
 
@@ -188,27 +173,20 @@
       });
     });
 
-    form.addEventListener('submit', function (event) {
-      event.preventDefault();
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
       let firstInvalid = null;
 
       fields.forEach(function (field) {
-        const value = field.value.trim();
+        const val = field.value.trim();
         const err = form.querySelector('[data-error-for="' + field.id + '"]');
-        let valid = value.length > 0;
-
-        if (valid && field.type === 'email') {
-          valid = isValidEmail(value);
+        let ok = val.length > 0;
+        if (ok && field.type === 'email') {
+          ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val);
         }
-
-        if (!valid) {
-          field.classList.add('is-invalid');
-          if (err) err.classList.add('is-visible');
-          if (!firstInvalid) firstInvalid = field;
-        } else {
-          field.classList.remove('is-invalid');
-          if (err) err.classList.remove('is-visible');
-        }
+        field.classList.toggle('is-invalid', !ok);
+        if (err) err.classList.toggle('is-visible', !ok);
+        if (!ok && !firstInvalid) firstInvalid = field;
       });
 
       if (firstInvalid) {
@@ -216,11 +194,67 @@
         return;
       }
 
-      if (statusBox) {
-        statusBox.classList.add('is-visible');
-      }
-
+      if (statusBox) statusBox.classList.add('is-visible');
       window.open(GOOGLE_FORM_URL, '_blank', 'noopener,noreferrer');
     });
   });
+
+  /* 6. Single-Open FAQ */
+  document.querySelectorAll('.faq-list').forEach(function (list) {
+    const items = list.querySelectorAll('details.faq-item');
+    items.forEach(function (item) {
+      item.addEventListener('toggle', function () {
+        if (!item.open) return;
+        items.forEach(function (other) {
+          if (other !== item && other.open) other.open = false;
+        });
+      });
+    });
+  });
+
+  /* 7. Smooth Page Transitions Fallback (non-View-Transition browsers) */
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const supportsCrossDocVT = 'onpageswap' in window;
+
+  if (!supportsCrossDocVT && !prefersReducedMotion) {
+    document.documentElement.classList.add('no-vt');
+
+    window.addEventListener('pageshow', function (event) {
+      if (event.persisted) {
+        document.documentElement.classList.remove('is-leaving');
+      }
+    });
+
+    document.addEventListener('click', function (event) {
+      if (event.defaultPrevented || event.button !== 0) return;
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+      const link = event.target.closest('a[href]');
+      if (!link) return;
+      if (link.target && link.target !== '_self') return;
+      if (link.hasAttribute('download')) return;
+
+      const rawHref = link.getAttribute('href');
+      if (!rawHref || rawHref.charAt(0) === '#') return;
+      if (/^(mailto:|tel:|javascript:)/i.test(rawHref)) return;
+
+      let dest;
+      try {
+        dest = new URL(link.href, window.location.href);
+      } catch (err) {
+        return;
+      }
+
+      if (dest.origin !== window.location.origin) return;
+      if (dest.pathname === window.location.pathname && dest.search === window.location.search) {
+        return;
+      }
+
+      event.preventDefault();
+      document.documentElement.classList.add('is-leaving');
+      window.setTimeout(function () {
+        window.location.href = dest.href;
+      }, 150);
+    });
+  }
 })();
