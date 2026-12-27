@@ -223,4 +223,19 @@
       window.open(GOOGLE_FORM_URL, '_blank', 'noopener,noreferrer');
     });
   });
+
+  /* 6. Single-Open Behavior for FAQ Accordions (Progressive Enhancement) */
+  document.querySelectorAll('.faq-list').forEach(function (list) {
+    const items = list.querySelectorAll('details.faq-item');
+    items.forEach(function (item) {
+      item.addEventListener('toggle', function () {
+        if (!item.open) return;
+        items.forEach(function (other) {
+          if (other !== item && other.open) {
+            other.open = false;
+          }
+        });
+      });
+    });
+  });
 })();
